@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day | Dashboard de Carteira - Renovações v2</title>
+    <title>Day | Dashboard de Carteira - Renovações v3</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         :root {
@@ -32,11 +32,7 @@
             --radius-sm: 8px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -56,12 +52,7 @@
             z-index: 0;
         }
 
-        .app {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            min-height: 100vh;
-        }
+        .app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
 
         /* Sidebar */
         .sidebar {
@@ -96,16 +87,8 @@
             font-size: 18px;
             font-weight: 700;
         }
-        .sidebar-logo h1 {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        .sidebar-logo span {
-            color: var(--text-muted);
-            font-weight: 400;
-            font-size: 13px;
-        }
+        .sidebar-logo h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+        .sidebar-logo span { color: var(--text-muted); font-weight: 400; font-size: 13px; }
         .nav-item {
             display: flex;
             align-items: center;
@@ -117,15 +100,8 @@
             font-size: 14px;
             transition: all 0.2s;
         }
-        .nav-item:hover {
-            background: var(--bg-card);
-            color: var(--text-primary);
-        }
-        .nav-item.active {
-            background: var(--accent-glow);
-            color: var(--accent);
-            font-weight: 600;
-        }
+        .nav-item:hover { background: var(--bg-card); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-glow); color: var(--accent); font-weight: 600; }
         .nav-item .badge {
             margin-left: auto;
             background: var(--danger);
@@ -155,32 +131,16 @@
         }
 
         /* Main */
-        .main {
-            flex: 1;
-            padding: 24px 28px;
-            overflow-y: auto;
-            max-width: 1440px;
-        }
+        .main { flex: 1; padding: 24px 28px; overflow-y: auto; max-width: 1440px; }
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 24px;
         }
-        .header h2 {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-        .header p {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-        .header-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
+        .header h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .header p { color: var(--text-muted); font-size: 13px; }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
         .filter-bar {
             display: flex;
             gap: 10px;
@@ -199,31 +159,11 @@
             transition: all 0.2s;
             font-family: inherit;
         }
-        .filter-btn:hover {
-            border-color: var(--accent);
-            color: var(--text-primary);
-        }
-        .filter-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-            font-weight: 500;
-        }
-        select.filter-btn {
-            appearance: auto;
-            padding-right: 28px;
-        }
-        .filter-separator {
-            color: var(--border);
-            margin: 0 4px;
-            align-self: center;
-            user-select: none;
-        }
-        .filter-info {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-left: auto;
-        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+        .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+        select.filter-btn { appearance: auto; padding-right: 28px; }
+        .filter-separator { color: var(--border); margin: 0 4px; align-self: center; user-select: none; }
+        .filter-info { font-size: 11px; color: var(--text-muted); margin-left: auto; }
 
         /* KPI Cards */
         .kpi-grid {
@@ -242,10 +182,7 @@
             transition: all 0.3s;
             cursor: default;
         }
-        .kpi-card:hover {
-            border-color: var(--border-light);
-            transform: translateY(-2px);
-        }
+        .kpi-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
         .kpi-card .kpi-icon {
             width: 36px;
             height: 36px;
@@ -264,57 +201,21 @@
             font-weight: 500;
             margin-bottom: 2px;
         }
-        .kpi-card .kpi-value {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin: 2px 0;
-        }
-        .kpi-card .kpi-sub {
-            font-size: 12px;
-            font-weight: 500;
-        }
-        .kpi-sub.up {
-            color: var(--success);
-        }
-        .kpi-sub.down {
-            color: var(--danger);
-        }
-        .kpi-sub.info {
-            color: var(--accent);
-        }
-        .kpi-sub.warn {
-            color: var(--warning);
-        }
-        .kpi-glow-blue {
-            box-shadow: 0 0 30px var(--accent-glow);
-        }
-        .kpi-glow-green {
-            box-shadow: 0 0 30px var(--success-glow);
-        }
-        .kpi-glow-purple {
-            box-shadow: 0 0 30px var(--purple-glow);
-        }
-        .kpi-glow-warning {
-            box-shadow: 0 0 30px var(--warning-glow);
-        }
-        .kpi-glow-danger {
-            box-shadow: 0 0 30px var(--danger-glow);
-        }
+        .kpi-card .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin: 2px 0; }
+        .kpi-card .kpi-sub { font-size: 12px; font-weight: 500; }
+        .kpi-sub.up { color: var(--success); }
+        .kpi-sub.down { color: var(--danger); }
+        .kpi-sub.info { color: var(--accent); }
+        .kpi-sub.warn { color: var(--warning); }
+        .kpi-glow-blue { box-shadow: 0 0 30px var(--accent-glow); }
+        .kpi-glow-green { box-shadow: 0 0 30px var(--success-glow); }
+        .kpi-glow-purple { box-shadow: 0 0 30px var(--purple-glow); }
+        .kpi-glow-warning { box-shadow: 0 0 30px var(--warning-glow); }
+        .kpi-glow-danger { box-shadow: 0 0 30px var(--danger-glow); }
 
         /* Charts */
-        .charts-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-        .charts-grid-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
+        .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .charts-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -322,39 +223,34 @@
             padding: 20px;
             transition: all 0.3s;
         }
-        .card:hover {
-            border-color: var(--border-light);
-        }
+        .card:hover { border-color: var(--border-light); }
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 16px;
         }
-        .card-header h3 {
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-        }
+        .card-header h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
         .card-header .subtitle {
             font-size: 11px;
             color: var(--text-muted);
             display: block;
             margin-top: 2px;
         }
-        .card canvas {
-            max-height: 250px;
-        }
+        .card canvas { max-height: 250px; }
 
-        /* Insights */
+        /* ============================================ */
+        /* INSIGHTS CAROUSEL (PREMIUM) */
+        /* ============================================ */
         .insights-card {
             background: linear-gradient(135deg, #1a1040 0%, #0f1729 50%, #1a1030 100%);
             border: 1px solid rgba(139, 92, 246, 0.4);
             border-radius: var(--radius-lg);
-            padding: 22px 24px;
+            padding: 24px 28px;
             margin-bottom: 20px;
             position: relative;
             overflow: hidden;
+            min-height: 180px;
         }
         .insights-card::before {
             content: '';
@@ -363,118 +259,200 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
-            animation: rotate 20s linear infinite;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+            animation: rotate 25s linear infinite;
+            pointer-events: none;
         }
-        @keyframes rotate {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-        .insights-card .content {
+        @keyframes rotate { to { transform: rotate(360deg); } }
+
+        .insights-header {
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
         }
-        .insights-card h3 {
+        .insights-header h3 {
             font-size: 15px;
             font-weight: 600;
-            margin-bottom: 14px;
             display: flex;
             align-items: center;
             gap: 8px;
         }
-        .insights-card .filtered-badge {
+        .filtered-badge {
             font-size: 10px;
             background: rgba(139, 92, 246, 0.2);
             color: #a78bfa;
-            padding: 2px 8px;
+            padding: 2px 10px;
             border-radius: 10px;
             font-weight: 500;
             margin-left: 8px;
         }
-        .insight-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
-        }
-        .insight-item:last-child {
-            border-bottom: none;
-        }
-        .insight-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-top: 5px;
-            flex-shrink: 0;
-        }
-        .insight-dot.danger {
-            background: var(--danger);
-            box-shadow: 0 0 8px var(--danger);
-        }
-        .insight-dot.warning {
-            background: var(--warning);
-            box-shadow: 0 0 8px var(--warning);
-        }
-        .insight-dot.success {
-            background: var(--success);
-            box-shadow: 0 0 8px var(--success);
-        }
-        .insight-dot.info {
-            background: var(--accent);
-            box-shadow: 0 0 8px var(--accent);
-        }
-        .insight-text strong {
-            display: block;
-            font-size: 13px;
-            margin-bottom: 1px;
-        }
-        .insight-text span {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* Engajamento cards */
-        .engagement-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-        .engagement-metric {
+        .insights-controls {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 8px 0;
         }
+        .carousel-counter {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .carousel-counter strong { color: var(--text-primary); font-weight: 600; }
+        .carousel-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(139, 92, 246, 0.08);
+            color: #a78bfa;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .carousel-btn:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--purple);
+            color: #fff;
+        }
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Carousel viewport */
+        .carousel-viewport {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            min-width: 100%;
+        }
+
+        /* Insight item */
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 4px 0;
+            min-height: 90px;
+        }
+        .insight-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .insight-icon.danger { background: var(--danger-glow); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .insight-icon.warning { background: var(--warning-glow); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .insight-icon.success { background: var(--success-glow); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .insight-icon.info { background: var(--accent-glow); border: 1px solid rgba(59, 130, 246, 0.3); }
+        .insight-text { flex: 1; }
+        .insight-text strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+        .insight-text .desc {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .insight-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .insight-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .insight-tag strong { color: var(--text-primary); font-weight: 600; }
+
+        /* Progress bar */
+        .carousel-progress {
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            display: flex;
+            gap: 6px;
+        }
+        .progress-segment {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-segment .fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--purple), var(--accent));
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+        .progress-segment.done .fill { width: 100%; }
+        .progress-segment.active .fill { width: 0%; }
+
+        /* Pause indicator */
+        .carousel-paused {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 10px;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .insights-card.paused .carousel-paused { opacity: 1; }
+
+        /* Engajamento */
+        .engagement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .engagement-metric { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
         .engagement-metric .days {
             font-size: 28px;
             font-weight: 700;
             letter-spacing: -1px;
             min-width: 60px;
         }
-        .engagement-metric .label {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        .engagement-metric .label strong {
-            display: block;
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
+        .engagement-metric .label { font-size: 12px; color: var(--text-muted); }
+        .engagement-metric .label strong { display: block; color: var(--text-secondary); font-size: 13px; }
 
         /* Table */
-        .table-wrapper {
-            overflow-x: auto;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
+        .table-wrapper { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th {
             background: var(--bg-secondary);
             padding: 12px 14px;
@@ -493,48 +471,16 @@
             color: var(--text-secondary);
             white-space: nowrap;
         }
-        tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        tr.row-danger {
-            border-left: 3px solid var(--danger);
-        }
-        tr.row-warning {
-            border-left: 3px solid var(--warning);
-        }
-        .pill {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-        .pill-success {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-        }
-        .pill-warning {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-        }
-        .pill-danger {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-        }
-        .pill-info {
-            background: rgba(59, 130, 246, 0.15);
-            color: var(--accent);
-        }
-        .pill-purple {
-            background: rgba(139, 92, 246, 0.15);
-            color: var(--purple);
-        }
-        .pill-gray {
-            background: rgba(100, 116, 139, 0.15);
-            color: var(--text-muted);
-        }
-
-        /* Tooltip */
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        tr.row-danger { border-left: 3px solid var(--danger); }
+        tr.row-warning { border-left: 3px solid var(--warning); }
+        .pill { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .pill-success { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .pill-warning { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .pill-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+        .pill-info { background: rgba(59, 130, 246, 0.15); color: var(--accent); }
+        .pill-purple { background: rgba(139, 92, 246, 0.15); color: var(--purple); }
+        .pill-gray { background: rgba(100, 116, 139, 0.15); color: var(--text-muted); }
         .info-tip {
             display: inline-block;
             width: 14px;
@@ -551,52 +497,28 @@
         }
 
         @media (max-width: 1400px) {
-            .kpi-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .kpi-grid .kpi-card:last-child {
-                grid-column: span 2;
-            }
+            .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+            .kpi-grid .kpi-card:last-child { grid-column: span 2; }
         }
         @media (max-width: 1200px) {
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .kpi-grid .kpi-card:last-child {
-                grid-column: span 1;
-            }
-            .charts-grid {
-                grid-template-columns: 1fr;
-            }
-            .charts-grid-3 {
-                grid-template-columns: 1fr 1fr;
-            }
-            .engagement-grid {
-                grid-template-columns: 1fr;
-            }
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpi-grid .kpi-card:last-child { grid-column: span 1; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .charts-grid-3 { grid-template-columns: 1fr 1fr; }
+            .engagement-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-            .kpi-grid {
-                grid-template-columns: 1fr;
-            }
-            .charts-grid-3 {
-                grid-template-columns: 1fr;
-            }
-            .engagement-grid {
-                grid-template-columns: 1fr;
-            }
-            .main {
-                padding: 16px;
-            }
+            .sidebar { display: none; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .charts-grid-3 { grid-template-columns: 1fr; }
+            .engagement-grid { grid-template-columns: 1fr; }
+            .main { padding: 16px; }
         }
     </style>
 </head>
 <body>
     <div class="app">
-        <!-- Sidebar (mockup visual, funcional no Lovable) -->
+        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-logo">
                 <div class="icon">D</div>
@@ -616,9 +538,7 @@
             <div class="nav-section">Configurações</div>
             <a class="nav-item">⚙️ Parâmetros</a>
             <a class="nav-item">🔗 Integração P2</a>
-            <div class="sidebar-note">
-                ⚡ Sidebar mockup<br>Funcional no Lovable
-            </div>
+            <div class="sidebar-note">⚡ Sidebar mockup<br>Funcional no Lovable</div>
         </aside>
 
         <!-- Main Content -->
@@ -690,39 +610,7 @@
                 </div>
             </div>
 
-            <!-- Charts Row 1 -->
-            <div class="charts-grid">
-                <div class="card">
-                    <div class="card-header">
-                        <div>
-                            <h3>Evolução Mensal de Renovações <span class="info-tip" title="Sempre mostra os 3 meses para referência temporal. Reage ao filtro de CS.">?</span></h3>
-                            <span class="subtitle">MRR preservado × perdido × ativo</span>
-                        </div>
-                    </div>
-                    <canvas id="chartEvolution"></canvas>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <div>
-                            <h3>Distribuição por Etapa do Pipeline</h3>
-                            <span class="subtitle" id="pipelineTotal">—</span>
-                        </div>
-                    </div>
-                    <canvas id="chartPipeline"></canvas>
-                </div>
-            </div>
-
-            <!-- Insights (DINÂMICOS) -->
-            <div class="insights-card">
-                <div class="content">
-                    <h3>💡 Insights da Diretoria <span class="filtered-badge" id="insightBadge"></span></h3>
-                    <div id="insightsContainer">
-                        <div class="insight-item"><div class="insight-dot info"></div><div class="insight-text"><strong>Aplicando filtros...</strong><span>Os insights serão gerados com base nos dados filtrados.</span></div></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Charts Row 2 -->
+            <!-- Charts Row 1: Performance, Health, Urgency -->
             <div class="charts-grid-3">
                 <div class="card">
                     <div class="card-header"><h3>Performance por CS</h3><span class="subtitle">Renovações × MRR</span></div>
@@ -738,7 +626,7 @@
                 </div>
             </div>
 
-            <!-- NOVO: Métricas de Engajamento (P2) -->
+            <!-- Engagement -->
             <div class="engagement-grid">
                 <div class="card">
                     <div class="card-header">
@@ -778,6 +666,25 @@
                 </div>
             </div>
 
+            <!-- ============================================ -->
+            <!-- INSIGHTS CAROUSEL (PREMIUM) -->
+            <!-- ============================================ -->
+            <div class="insights-card" id="insightsCard">
+                <div class="carousel-paused">⏸ Pausado</div>
+                <div class="insights-header">
+                    <h3>💡 Insights da Diretoria <span class="filtered-badge" id="insightBadge">Visão geral</span></h3>
+                    <div class="insights-controls">
+                        <span class="carousel-counter"><strong id="carouselCurrent">1</strong> / <span id="carouselTotal">0</span></span>
+                        <button class="carousel-btn" id="btnPrev" onclick="prevSlide()">‹</button>
+                        <button class="carousel-btn" id="btnNext" onclick="nextSlide()">›</button>
+                    </div>
+                </div>
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carouselTrack"></div>
+                </div>
+                <div class="carousel-progress" id="carouselProgress"></div>
+            </div>
+
             <!-- Table -->
             <div class="card" style="padding:0; overflow:hidden;">
                 <div class="card-header" style="padding:20px 20px 0;">
@@ -804,6 +711,28 @@
                         </thead>
                         <tbody id="tableBody"></tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Charts Row 2: Evolution + Pipeline (ÚLTIMO) -->
+            <div class="charts-grid" style="margin-top:20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Evolução Mensal de Renovações <span class="info-tip" title="Sempre mostra os 3 meses para referência temporal. Reage ao filtro de CS.">?</span></h3>
+                            <span class="subtitle">MRR preservado × perdido × ativo</span>
+                        </div>
+                    </div>
+                    <canvas id="chartEvolution"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Distribuição por Etapa do Pipeline</h3>
+                            <span class="subtitle" id="pipelineTotal">—</span>
+                        </div>
+                    </div>
+                    <canvas id="chartPipeline"></canvas>
                 </div>
             </div>
         </main>
@@ -860,9 +789,8 @@
                 periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-17', lastTouch: '2026-07-17', pulseSet: '2026-07-27' },
             { nome: 'COPACOL', etapa: 'Possui PO', mrr: 25923.34, statusNeg: 'Possível', cs: 'Andrei Galle',
-            periodo: '08-26',
-                health: 'Severe Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato', lastEngaged: '2026-07-22',
-                lastTouch: '2026-07-22', pulseSet: '2026-07-23' },
+                periodo: '08-26', health: 'Severe Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato',
+                lastEngaged: '2026-07-22', lastTouch: '2026-07-22', pulseSet: '2026-07-23' },
             { nome: 'LANXESS', etapa: 'Faturamento', mrr: 10591.96, statusNeg: 'Possível', cs: 'Patrícia Nery',
                 periodo: '07-26', health: 'Fairly Satisfied', diasRenov: null, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-23', lastTouch: '2026-07-23', pulseSet: '2026-07-13' },
@@ -873,9 +801,8 @@
                 periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-24', lastTouch: '2026-07-24', pulseSet: '2026-07-24' },
             { nome: 'UNIGEL', etapa: 'Faturamento', mrr: 7000.00, statusNeg: 'Possível', cs: 'Patrícia Nery',
-            periodo: '07-26',
-                health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato', lastEngaged: '2026-07-22',
-                lastTouch: '2026-07-22', pulseSet: '2026-07-14' },
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato',
+                lastEngaged: '2026-07-22', lastTouch: '2026-07-22', pulseSet: '2026-07-14' },
             { nome: 'EXCIM', etapa: 'Ganho', mrr: 0, statusNeg: 'Realizado', cs: 'Joni Saraiva', periodo: '07-26',
                 health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 77%', lastEngaged: null, lastTouch: null,
                 pulseSet: null },
@@ -907,9 +834,8 @@
                 periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 73%', lastEngaged: null,
                 lastTouch: null, pulseSet: null },
             { nome: 'TPE GESTORA', etapa: 'Ganho', mrr: 9383.30, statusNeg: 'Realizado', cs: 'Andrei Galle',
-            periodo: '07-26',
-                health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 67%', lastEngaged: null, lastTouch: null,
-                pulseSet: null },
+                periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 67%', lastEngaged: null,
+                lastTouch: null, pulseSet: null },
             { nome: 'ADM DO BRASIL', etapa: 'Ganho', mrr: 15769.51, statusNeg: 'Realizado', cs: 'Patrícia Nery',
                 periodo: '07-26', health: 'Fairly Satisfied', diasRenov: null, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-06-09', lastTouch: '2026-07-02', pulseSet: '2026-07-17' },
@@ -947,9 +873,8 @@
                 periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 74%', lastEngaged: null,
                 lastTouch: null, pulseSet: null },
             { nome: 'MCCAIN', etapa: 'Negociação', mrr: 10000.00, statusNeg: 'Possível', cs: 'Daiane Barboza',
-            periodo: '09-26',
-                health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato', lastEngaged: '2026-07-10',
-                lastTouch: '2026-07-24', pulseSet: '2026-07-20' },
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato',
+                lastEngaged: '2026-07-10', lastTouch: '2026-07-24', pulseSet: '2026-07-20' },
             { nome: 'PETROCUYO', etapa: 'Negociação', mrr: 2000.00, statusNeg: 'Possível', cs: 'Daiane Barboza',
                 periodo: '09-26', health: 'Fairly Satisfied', diasRenov: 32, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-23', lastTouch: '2026-07-24', pulseSet: '2026-07-20' },
@@ -993,13 +918,11 @@
                 periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-29', lastTouch: '2026-07-29', pulseSet: '2026-07-29' },
             { nome: 'PBG S/A', etapa: 'Não iniciado', mrr: 9150.00, statusNeg: 'Possível', cs: 'Andrei Galle',
-            periodo: '09-26',
-                health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato', lastEngaged: '2026-07-29',
-                lastTouch: '2026-07-29', pulseSet: '2026-07-20' },
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato',
+                lastEngaged: '2026-07-29', lastTouch: '2026-07-29', pulseSet: '2026-07-20' },
             { nome: 'EATON', etapa: 'Não iniciado', mrr: 8428.00, statusNeg: 'Possível', cs: 'Joni Saraiva',
-            periodo: '09-26',
-                health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 63%', lastEngaged: null, lastTouch: null,
-                pulseSet: null },
+                periodo: '09-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 63%', lastEngaged: null,
+                lastTouch: null, pulseSet: null },
             { nome: 'THERASKIN', etapa: 'Não iniciado', mrr: 16500.00, statusNeg: 'Possível', cs: 'Vanessa Roggero',
                 periodo: '09-26', health: 'Fairly Satisfied', diasRenov: 32, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-01', lastTouch: '2026-07-01', pulseSet: '2026-07-01' },
@@ -1007,9 +930,8 @@
                 periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-29', lastTouch: '2026-07-29', pulseSet: '2026-07-29' },
             { nome: 'PRYSMIAN', etapa: 'Não iniciado', mrr: 0, statusNeg: 'Possível', cs: 'Anderson Pimentel',
-            periodo: '09-26',
-                health: 'Some Risk', diasRenov: null, diasEtapa: 133, match: 'Exato', lastEngaged: '2026-07-23',
-                lastTouch: '2026-07-29', pulseSet: '2026-07-27' },
+                periodo: '09-26', health: 'Some Risk', diasRenov: null, diasEtapa: 133, match: 'Exato',
+                lastEngaged: '2026-07-23', lastTouch: '2026-07-29', pulseSet: '2026-07-27' },
             { nome: 'BOSCH REXROTH', etapa: 'Não iniciado', mrr: 22002.42, statusNeg: 'Possível', cs: 'Anderson Pimentel',
                 periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato',
                 lastEngaged: '2026-07-29', lastTouch: '2026-07-29', pulseSet: '2026-07-24' },
@@ -1039,10 +961,8 @@
         // Enriquecer dados com dias desde lastTouch/lastEngaged
         const TODAY = new Date('2026-07-30');
         rawData.forEach(d => {
-            d.diasDesdeTouch = d.lastTouch ? Math.floor((TODAY - new Date(d.lastTouch)) / (1000 * 60 * 60 *
-                24)) : null;
-            d.diasDesdeEngaged = d.lastEngaged ? Math.floor((TODAY - new Date(d.lastEngaged)) / (1000 * 60 * 60 *
-                24)) : null;
+            d.diasDesdeTouch = d.lastTouch ? Math.floor((TODAY - new Date(d.lastTouch)) / (1000 * 60 * 60 * 24)) : null;
+            d.diasDesdeEngaged = d.lastEngaged ? Math.floor((TODAY - new Date(d.lastEngaged)) / (1000 * 60 * 60 * 24)) : null;
         });
 
         // ===== STATE =====
@@ -1053,23 +973,15 @@
         // ===== FILTROS =====
         function filterPeriod(period, btn) {
             currentPeriod = period;
-            document.querySelectorAll('.filter-bar > button.filter-btn').forEach(b => b.classList.remove(
-                'active'));
+            document.querySelectorAll('.filter-bar > button.filter-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             applyAllFilters();
         }
-
-        function filterByCS(cs) {
-            currentCS = cs;
-            applyAllFilters();
-        }
-
+        function filterByCS(cs) { currentCS = cs; applyAllFilters(); }
         function applyAllFilters() {
             currentHealth = document.getElementById('filterHealth').value;
-            getFilteredData();
             updateAll();
         }
-
         function getFilteredData() {
             return rawData.filter(d => {
                 const pm = currentPeriod === 'all' || d.periodo === currentPeriod;
@@ -1084,10 +996,10 @@
         }
 
         // ===== UTILITÁRIOS =====
-        function formatBRL(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL',
-                minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
-
-        function formatBRLK(v) { return 'R$' + (v / 1000).toFixed(1) + 'K'; }
+        function formatBRL(v) {
+            return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0,
+                maximumFractionDigits: 0 });
+        }
 
         // ===== MÉTRICAS =====
         function getMetrics(data) {
@@ -1100,47 +1012,29 @@
             const someRisk = data.filter(d => d.health === 'Some Risk');
             const semMatch = data.filter(d => d.match === 'Sem match');
             const naoIniciado = data.filter(d => d.etapa === 'Não iniciado');
-            const taxaRenov = data.filter(d => d.etapa !== 'Excluir Card').length > 0 ?
-                (ganhos.length / data.filter(d => d.etapa !== 'Excluir Card').length * 100) : 0;
+            const base = data.filter(d => d.etapa !== 'Excluir Card');
+            const taxaRenov = base.length > 0 ? (ganhos.length / base.length * 100) : 0;
             const ndrBase = totalMRR + declinadosMRR;
             const ndr = ndrBase > 0 ? (totalMRR / ndrBase * 100) : 100;
 
-            // ENGAGEMENT metrics
             const comDadosTouch = data.filter(d => d.diasDesdeTouch !== null);
             const mediaTouch = comDadosTouch.length > 0 ?
                 Math.round(comDadosTouch.reduce((s, d) => s + d.diasDesdeTouch, 0) / comDadosTouch.length) : null;
-            const maxTouch = comDadosTouch.length > 0 ?
-                Math.max(...comDadosTouch.map(d => d.diasDesdeTouch)) : null;
+            const maxTouch = comDadosTouch.length > 0 ? Math.max(...comDadosTouch.map(d => d.diasDesdeTouch)) : null;
             const semContato30 = data.filter(d => d.diasDesdeTouch !== null && d.diasDesdeTouch > 30);
             const semContato30MRR = semContato30.reduce((s, d) => s + d.mrr, 0);
 
             const comDadosEngaged = data.filter(d => d.diasDesdeEngaged !== null);
             const mediaEngaged = comDadosEngaged.length > 0 ?
                 Math.round(comDadosEngaged.reduce((s, d) => s + d.diasDesdeEngaged, 0) / comDadosEngaged.length) : null;
-            const maxEngaged = comDadosEngaged.length > 0 ?
-                Math.max(...comDadosEngaged.map(d => d.diasDesdeEngaged)) : null;
+            const maxEngaged = comDadosEngaged.length > 0 ? Math.max(...comDadosEngaged.map(d => d.diasDesdeEngaged)) :
+                null;
             const riscoEngajamento60 = data.filter(d => d.diasDesdeEngaged !== null && d.diasDesdeEngaged > 60);
 
             return {
-                totalMRR,
-                ganhos,
-                ganhosMRR,
-                declinados,
-                declinadosMRR,
-                severeRisk,
-                someRisk,
-                semMatch,
-                naoIniciado,
-                taxaRenov,
-                ndr,
-                total: data.length,
-                mediaTouch,
-                maxTouch,
-                semContato30,
-                semContato30MRR,
-                mediaEngaged,
-                maxEngaged,
-                riscoEngajamento60,
+                totalMRR, ganhos, ganhosMRR, declinados, declinadosMRR, severeRisk, someRisk, semMatch, naoIniciado,
+                taxaRenov, ndr, total: data.length, mediaTouch, maxTouch, semContato30, semContato30MRR, mediaEngaged,
+                maxEngaged, riscoEngajamento60,
             };
         }
 
@@ -1176,7 +1070,250 @@
             document.getElementById('metricaRiscoEngajamento').textContent = m.riscoEngajamento60.length;
         }
 
-        // ===== GRÁFICOS =====
+        // ============================================
+        // CAROUSEL DE INSIGHTS (PREMIUM)
+        // ============================================
+        let carouselSlides = [];
+        let carouselIndex = 0;
+        let carouselInterval = null;
+        let carouselPaused = false;
+        const CAROUSEL_DURATION = 6000; // 6s por slide
+        const PROGRESS_UPDATE = 50; // atualiza a cada 50ms
+
+        function buildInsights(data) {
+            const m = getMetrics(data);
+            const items = [];
+
+            // Contexto do filtro
+            let contexto = '';
+            if (currentPeriod !== 'all') contexto += 'Período: ' + currentPeriod + ' ';
+            if (currentCS !== 'all') contexto += '• CS: ' + currentCS + ' ';
+            if (currentHealth !== 'all') contexto += '• Health: ' + currentHealth;
+            if (!contexto) contexto = 'Visão geral';
+            document.getElementById('insightBadge').textContent = contexto.trim();
+
+            // Insight 1: Severe Risk
+            const criticosUrgentes = data.filter(d => d.health === 'Severe Risk' && d.diasRenov !== null && d
+                .diasRenov <= 7);
+            if (criticosUrgentes.length > 0) {
+                const nomes = criticosUrgentes.map(d => d.nome).join(', ');
+                const mrrTotal = criticosUrgentes.reduce((s, d) => s + d.mrr, 0);
+                items.push({
+                    icon: '🚨',
+                    type: 'danger',
+                    title: criticosUrgentes.length + ' cliente(s) Severe Risk com renovação em ≤7 dias',
+                    desc: nomes + '. Ação imediata necessária para evitar churn de alto valor.',
+                    tags: [
+                        { label: 'MRR em risco', value: formatBRL(mrrTotal) },
+                        { label: 'Prazo médio', value: Math.round(criticosUrgentes.reduce((s, d) => s + d.diasRenov, 0) /
+                            criticosUrgentes.length) + 'd' },
+                    ],
+                });
+            } else if (m.severeRisk.length > 0) {
+                const mrrTotal = m.severeRisk.reduce((s, d) => s + d.mrr, 0);
+                items.push({
+                    icon: '⚠️',
+                    type: 'danger',
+                    title: m.severeRisk.length + ' cliente(s) Severe Risk na carteira filtrada',
+                    desc: 'Monitorar de perto e intensificar contato. Health crítico exige plano de ação.',
+                    tags: [{ label: 'MRR em risco', value: formatBRL(mrrTotal) }],
+                });
+            }
+
+            // Insight 2: Sem contato > 30 dias
+            if (m.semContato30.length > 0) {
+                const top3 = [...m.semContato30].sort((a, b) => b.mrr - a.mrr).slice(0, 3);
+                const nomes = top3.map(d => d.nome).join(' • ');
+                items.push({
+                    icon: '📵',
+                    type: 'warning',
+                    title: m.semContato30.length + ' clientes sem contato há mais de 30 dias',
+                    desc: 'MRR em risco: ' + formatBRL(m.semContato30MRR) + '. Destaques: ' + nomes +
+                        '. Acionar CS para contato imediato.',
+                    tags: [
+                        { label: 'MRR em risco', value: formatBRL(m.semContato30MRR) },
+                        { label: 'Maior intervalo', value: m.maxTouch + 'd' },
+                    ],
+                });
+            }
+
+            // Insight 3: Risco de Engajamento > 60 dias
+            if (m.riscoEngajamento60.length > 0) {
+                const top3 = [...m.riscoEngajamento60].sort((a, b) => b.mrr - a.mrr).slice(0, 3);
+                const nomes = top3.map(d => d.nome + ' (' + d.diasDesdeEngaged + 'd)').join(' • ');
+                items.push({
+                    icon: '🔴',
+                    type: 'danger',
+                    title: m.riscoEngajamento60.length + ' clientes sem engajar há mais de 60 dias',
+                    desc: 'Indicador forte de churn iminente. Destaques: ' + nomes + '.',
+                    tags: [{ label: 'Clientes', value: m.riscoEngajamento60.length }],
+                });
+            }
+
+            // Insight 4: Gargalo Não Iniciado
+            if (m.naoIniciado.length > 0) {
+                const topNaoIniciado = [...m.naoIniciado].sort((a, b) => b.mrr - a.mrr).slice(0, 3);
+                const nomes = topNaoIniciado.map(d => d.nome + ' (' + formatBRL(d.mrr) + ')').join(' • ');
+                const perc = (m.naoIniciado.length / Math.max(m.total, 1) * 100).toFixed(1);
+                items.push({
+                    icon: '⏸️',
+                    type: 'info',
+                    title: m.naoIniciado.length + ' negócios ainda não iniciados (' + perc + '% da carteira)',
+                    desc: 'Maiores tickets parados: ' + nomes +
+                        '. Risco de não concluir a tempo se não iniciarem em até 15 dias.',
+                    tags: [{ label: 'Percentual', value: perc + '%' }],
+                });
+            }
+
+            // Insight 5: Sem Match
+            if (m.semMatch.length > 0) {
+                items.push({
+                    icon: '🔗',
+                    type: 'warning',
+                    title: m.semMatch.length + ' clientes com dados desatualizados (Sem Match)',
+                    desc: 'Necessário sincronizar pipeline com P2. Impacta acurácia dos KPIs e predições.',
+                    tags: [{ label: 'Clientes', value: m.semMatch.length }],
+                });
+            }
+
+            // Insight 6: Destaque positivo
+            if (m.ganhos.length > 0) {
+                const topGanho = [...m.ganhos].sort((a, b) => b.mrr - a.mrr)[0];
+                items.push({
+                    icon: '🏆',
+                    type: 'success',
+                    title: 'Maior renovação: ' + topGanho.nome,
+                    desc: 'CS: ' + topGanho.cs + ' • ' + formatBRL(topGanho.mrr) +
+                        '. Case a ser documentado e replicado para contas similares.',
+                    tags: [
+                        { label: 'Valor', value: formatBRL(topGanho.mrr) },
+                        { label: 'CS', value: topGanho.cs },
+                    ],
+                });
+            }
+
+            // Fallback
+            if (items.length === 0) {
+                items.push({
+                    icon: '✅',
+                    type: 'success',
+                    title: 'Nenhum alerta crítico detectado',
+                    desc: 'A carteira está estável dentro dos parâmetros. Continue monitorando.',
+                    tags: [],
+                });
+            }
+
+            return items;
+        }
+
+        function renderCarousel(items) {
+            carouselSlides = items;
+            carouselIndex = 0;
+            const track = document.getElementById('carouselTrack');
+            const progress = document.getElementById('carouselProgress');
+            document.getElementById('carouselTotal').textContent = items.length;
+
+            track.innerHTML = items.map((item, i) => `
+                <div class="carousel-slide">
+                    <div class="insight-item">
+                        <div class="insight-icon ${item.type}">${item.icon}</div>
+                        <div class="insight-text">
+                            <strong>${item.title}</strong>
+                            <div class="desc">${item.desc}</div>
+                            ${item.tags && item.tags.length > 0 ? `
+                                <div class="insight-meta">
+                                    ${item.tags.map(t => `<span class="insight-tag">${t.label}: <strong>${t
+                                        .value}</strong></span>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            progress.innerHTML = items.map((_, i) =>
+                `<div class="progress-segment ${i === 0 ? 'active' : ''}" data-index="${i}"><div class="fill"></div></div>`
+            ).join('');
+
+            updateCarouselPosition();
+            startCarousel();
+        }
+
+        function updateCarouselPosition() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+            document.getElementById('carouselCurrent').textContent = carouselIndex + 1;
+
+            // Atualizar progress segments
+            document.querySelectorAll('.progress-segment').forEach((seg, i) => {
+                seg.classList.remove('active', 'done');
+                if (i < carouselIndex) seg.classList.add('done');
+                else if (i === carouselIndex) seg.classList.add('active');
+            });
+        }
+
+        function nextSlide() {
+            if (carouselSlides.length === 0) return;
+            carouselIndex = (carouselIndex + 1) % carouselSlides.length;
+            updateCarouselPosition();
+            restartCarousel();
+        }
+
+        function prevSlide() {
+            if (carouselSlides.length === 0) return;
+            carouselIndex = (carouselIndex - 1 + carouselSlides.length) % carouselSlides.length;
+            updateCarouselPosition();
+            restartCarousel();
+        }
+
+        function startCarousel() {
+            stopCarousel();
+            let elapsed = 0;
+            const activeSegment = document.querySelector('.progress-segment.active .fill');
+
+            carouselInterval = setInterval(() => {
+                if (carouselPaused) return;
+                elapsed += PROGRESS_UPDATE;
+                const progress = Math.min((elapsed / CAROUSEL_DURATION) * 100, 100);
+                if (activeSegment) activeSegment.style.width = progress + '%';
+
+                if (elapsed >= CAROUSEL_DURATION) {
+                    nextSlide();
+                    elapsed = 0;
+                }
+            }, PROGRESS_UPDATE);
+        }
+
+        function stopCarousel() {
+            if (carouselInterval) {
+                clearInterval(carouselInterval);
+                carouselInterval = null;
+            }
+        }
+
+        function restartCarousel() {
+            stopCarousel();
+            // Resetar fill do segmento ativo
+            document.querySelectorAll('.progress-segment .fill').forEach(f => f.style.width = '0%');
+            startCarousel();
+        }
+
+        // Pausar ao passar o mouse
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('insightsCard');
+            card.addEventListener('mouseenter', () => {
+                carouselPaused = true;
+                card.classList.add('paused');
+            });
+            card.addEventListener('mouseleave', () => {
+                carouselPaused = false;
+                card.classList.remove('paused');
+            });
+        });
+
+        // ============================================
+        // GRÁFICOS
+        // ============================================
         const charts = {};
 
         function destroyCharts() {
@@ -1185,9 +1322,8 @@
 
         function createCharts(filteredData) {
             destroyCharts();
-            const m = getMetrics(filteredData);
 
-            // -- Evolution: usa dados brutos mas filtra por CS --
+            // -- Evolution --
             const evolSource = currentCS === 'all' ? rawData : rawData.filter(d => d.cs === currentCS);
             const meses = ['Jul/26', 'Ago/26', 'Set/26'];
             const ganhoPorMes = meses.map(mes => evolSource.filter(d => d.periodo === mes && d.etapa === 'Ganho')
@@ -1214,8 +1350,7 @@
                     ],
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
+                    responsive: true, maintainAspectRatio: true,
                     plugins: { legend: { labels: { color: '#94a3b8', usePointStyle: true, padding: 20,
                                 font: { size: 11 } } } },
                     scales: {
@@ -1243,8 +1378,7 @@
                         borderColor: '#161d2b', borderWidth: 2 }],
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
+                    responsive: true, maintainAspectRatio: true,
                     plugins: { legend: { position: 'right', labels: { color: '#94a3b8', padding: 12,
                                 font: { size: 11 }, usePointStyle: true } } },
                 },
@@ -1273,9 +1407,7 @@
                     ],
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    indexAxis: 'y',
+                    responsive: true, maintainAspectRatio: true, indexAxis: 'y',
                     plugins: { legend: { labels: { color: '#94a3b8', usePointStyle: true, padding: 16,
                                 font: { size: 10 } } } },
                     scales: { x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
@@ -1298,8 +1430,7 @@
                         borderColor: '#161d2b', borderWidth: 2 }],
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
+                    responsive: true, maintainAspectRatio: true,
                     plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 12,
                                 font: { size: 10 }, usePointStyle: true } } },
                 },
@@ -1323,110 +1454,12 @@
                         borderRadius: 6 }],
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
+                    responsive: true, maintainAspectRatio: true,
                     plugins: { legend: { display: false } },
                     scales: { x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { display: false } },
                         y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } } },
                 },
             });
-        }
-
-        // ===== INSIGHTS DINÂMICOS =====
-        function updateInsights(data) {
-            const m = getMetrics(data);
-            const badge = document.getElementById('insightBadge');
-            const container = document.getElementById('insightsContainer');
-
-            // Determinar contexto do filtro
-            let contexto = '';
-            if (currentPeriod !== 'all') contexto += 'Período: ' + currentPeriod + ' ';
-            if (currentCS !== 'all') contexto += '• CS: ' + currentCS + ' ';
-            if (currentHealth !== 'all') contexto += '• Health: ' + currentHealth;
-            if (!contexto) contexto = 'Visão geral (todos os dados)';
-            badge.textContent = contexto.trim();
-
-            const items = [];
-
-            // Insight 1: Severe Risk com renovação próxima
-            const criticosUrgentes = data.filter(d => d.health === 'Severe Risk' && d.diasRenov !== null && d
-            .diasRenov <= 7);
-            if (criticosUrgentes.length > 0) {
-                const nomes = criticosUrgentes.map(d => d.nome + ' (' + formatBRL(d.mrr) + ')').join(', ');
-                items.push({
-                    dot: 'danger',
-                    title: 'URGENTE: ' + criticosUrgentes.length + ' cliente(s) Severe Risk com renovação em ≤7 dias',
-                    desc: nomes + '. Ação imediata necessária para evitar churn de alto valor.',
-                });
-            } else if (m.severeRisk.length > 0) {
-                const nomes = m.severeRisk.map(d => d.nome + ' (' + formatBRL(d.mrr) + ')').join(', ');
-                items.push({
-                    dot: 'danger',
-                    title: 'Alerta: ' + m.severeRisk.length + ' cliente(s) Severe Risk na carteira',
-                    desc: nomes + '. Monitorar de perto e intensificar contato.',
-                });
-            }
-
-            // Insight 2: Sem contato > 30 dias
-            if (m.semContato30.length > 0) {
-                const top3 = m.semContato30.sort((a, b) => b.mrr - a.mrr).slice(0, 3);
-                const nomes = top3.map(d => d.nome + ' (' + d.diasDesdeTouch + 'd, ' + formatBRL(d.mrr) + ')').join(
-                    ' • ');
-                items.push({
-                    dot: 'warning',
-                    title: m.semContato30.length + ' clientes sem contato há mais de 30 dias',
-                    desc: 'MRR em risco: ' + formatBRL(m.semContato30MRR) + '. Destaques: ' + nomes +
-                        '. Recomendação: acionar CS para contato imediato.',
-                });
-            }
-
-            // Insight 3: Gargalo Não Iniciado
-            if (m.naoIniciado.length > 0) {
-                const topNaoIniciado = m.naoIniciado.sort((a, b) => b.mrr - a.mrr).slice(0, 3);
-                const nomes = topNaoIniciado.map(d => d.nome + ' (' + formatBRL(d.mrr) + ')').join(' • ');
-                items.push({
-                    dot: 'info',
-                    title: m.naoIniciado.length + ' negócios ainda não iniciados (' + (m.naoIniciado.length / Math
-                        .max(m.total, 1) * 100).toFixed(1) + '% da carteira)',
-                    desc: 'Maiores tickets parados: ' + nomes +
-                        '. Risco de não concluir a tempo se não iniciarem em até 15 dias.',
-                });
-            }
-
-            // Insight 4: Sem Match / Dados desatualizados
-            if (m.semMatch.length > 0) {
-                items.push({
-                    dot: 'warning',
-                    title: m.semMatch.length + ' clientes com dados desatualizados (Sem Match)',
-                    desc: 'Necessário sincronizar pipeline com P2. Impacta acurácia dos KPIs e predições.',
-                });
-            }
-
-            // Insight 5: Destaque positivo
-            if (m.ganhos.length > 0) {
-                const topGanho = m.ganhos.sort((a, b) => b.mrr - a.mrr)[0];
-                items.push({
-                    dot: 'success',
-                    title: 'Maior renovação: ' + topGanho.nome + ' — ' + formatBRL(topGanho.mrr),
-                    desc: 'CS: ' + topGanho.cs + '. Case a ser documentado e replicado para contas similares.',
-                });
-            }
-
-            // Fallback
-            if (items.length === 0) {
-                items.push({ dot: 'info', title: 'Nenhum alerta crítico detectado',
-                    desc: 'A carteira está estável dentro dos parâmetros. Continue monitorando.' });
-            }
-
-            container.innerHTML = items.slice(0, 5).map(i => `
-                <div class="insight-item">
-                    <div class="insight-dot ${i.dot}"></div>
-                    <div class="insight-text">
-                        <strong>${i.title}</strong>
-                        <span>${i.desc}</span>
-                    </div>
-                </div>
-            `).join('');
         }
 
         // ===== TABELA =====
@@ -1437,7 +1470,6 @@
                     const ra = riskOrder[a.health] ?? 3;
                     const rb = riskOrder[b.health] ?? 3;
                     if (ra !== rb) return ra - rb;
-                    // Desempate: sem contato há mais tempo primeiro
                     const ta = a.diasDesdeTouch ?? -1;
                     const tb = b.diasDesdeTouch ?? -1;
                     return tb - ta;
@@ -1454,12 +1486,8 @@
                 const healthPill = healthMap[d.health] || '<span class="pill pill-gray">N/A</span>';
 
                 const etapaMap = {
-                    'Ganho': 'pill-success',
-                    'Declinado': 'pill-danger',
-                    'Não iniciado': 'pill-gray',
-                    'Negociação': 'pill-info',
-                    'Faturamento': 'pill-purple',
-                    'Possui PO': 'pill-info',
+                    'Ganho': 'pill-success', 'Declinado': 'pill-danger', 'Não iniciado': 'pill-gray',
+                    'Negociação': 'pill-info', 'Faturamento': 'pill-purple', 'Possui PO': 'pill-info',
                     'Proposta enviada': 'pill-purple',
                 };
                 const etapaClass = etapaMap[d.etapa] || 'pill-warning';
@@ -1519,7 +1547,7 @@
             updateKPIs(data);
             updateEngagement(data);
             createCharts(data);
-            updateInsights(data);
+            renderCarousel(buildInsights(data));
             updateTable(data);
         }
 
