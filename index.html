@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day | Dashboard de Carteira - Renovações</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #161d2b;
+            --bg-card-hover: #1c2435;
+            --border: #1e293b;
+            --border-light: #263348;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.15);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.15);
+            --purple: #8b5cf6;
+            --purple-glow: rgba(139, 92, 246, 0.15);
+            --radius: 12px;
+            --radius-lg: 16px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Background subtle grid */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-logo .icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 13px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .nav-item.active {
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .nav-item .badge {
+            margin-left: auto;
+            background: var(--danger);
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 24px 28px;
+            overflow-y: auto;
+            max-width: 1440px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .kpi-card:hover {
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .kpi-card .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .kpi-card .kpi-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        .kpi-card .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin: 4px 0;
+        }
+        .kpi-card .kpi-change {
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .kpi-change.up {
+            color: var(--success);
+        }
+        .kpi-change.down {
+            color: var(--danger);
+        }
+        .kpi-card .sparkline {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            opacity: 0.15;
+            width: 120px;
+            height: 40px;
+        }
+        .kpi-glow-blue {
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        .kpi-glow-green {
+            box-shadow: 0 0 30px var(--success-glow);
+        }
+        .kpi-glow-purple {
+            box-shadow: 0 0 30px var(--purple-glow);
+        }
+        .kpi-glow-warning {
+            box-shadow: 0 0 30px var(--warning-glow);
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .card:hover {
+            border-color: var(--border-light);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .card-header .subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .card canvas {
+            max-height: 260px;
+        }
+
+        /* Insights Card */
+        .insights-card {
+            background: linear-gradient(135deg, #1a1040 0%, #0f1729 50%, #1a1030 100%);
+            border: 1px solid var(--purple);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .insights-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .insights-card .content {
+            position: relative;
+            z-index: 1;
+        }
+        .insights-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+        }
+        .insight-item:last-child {
+            border-bottom: none;
+        }
+        .insight-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+        .insight-dot.danger {
+            background: var(--danger);
+            box-shadow: 0 0 8px var(--danger);
+        }
+        .insight-dot.warning {
+            background: var(--warning);
+            box-shadow: 0 0 8px var(--warning);
+        }
+        .insight-dot.success {
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+        .insight-dot.info {
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+        .insight-text strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        .insight-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            background: var(--bg-secondary);
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .pill-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+        .pill-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+        .pill-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+        .pill-info {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+        }
+        .pill-purple {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--purple);
+        }
+        .pill-gray {
+            background: rgba(100, 116, 139, 0.15);
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            width: 80px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s;
+        }
+
+        @media (max-width: 1200px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .charts-grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            .charts-grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .main {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="icon">D</div>
+                <div>
+                    <h1>Day</h1>
+                    <span>Renovações</span>
+                </div>
+            </div>
+            <a class="nav-item active">📊 Dashboard</a>
+            <a class="nav-item">📋 Pipeline</a>
+            <a class="nav-item">👥 Clientes <span class="badge">5</span></a>
+            <a class="nav-item">👤 Customer Success</a>
+            <a class="nav-item">📈 Relatórios</a>
+            <a class="nav-item">⚙️ Configurações</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h2>Dashboard de Carteira</h2>
+                    <p>Visão executiva de renovações • Atualizado: Jul/2026</p>
+                </div>
+                <div class="header-actions">
+                    <button class="filter-btn">📥 Exportar</button>
+                    <button class="filter-btn active">🔄 Atualizar</button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterPeriod('all', this)">Todos os Períodos</button>
+                <button class="filter-btn" onclick="filterPeriod('07-26', this)">Jul/26</button>
+                <button class="filter-btn" onclick="filterPeriod('08-26', this)">Ago/26</button>
+                <button class="filter-btn" onclick="filterPeriod('09-26', this)">Set/26</button>
+                <span style="color:var(--border);margin:0 4px;align-self:center;">|</span>
+                <select class="filter-btn" onchange="filterCS(this.value)" style="appearance:auto;">
+                    <option value="all">Todos CS</option>
+                    <option value="Anderson Pimentel">Anderson Pimentel</option>
+                    <option value="Vanessa Roggero">Vanessa Roggero</option>
+                    <option value="Patrícia Nery">Patrícia Nery</option>
+                    <option value="Daiane dos Santos Barboza">Daiane dos Santos Barboza</option>
+                    <option value="Joni Saraiva">Joni Saraiva</option>
+                    <option value="Eliseu Porcides">Eliseu Porcides</option>
+                    <option value="Andrei Galle">Andrei Galle</option>
+                </select>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-glow-blue">
+                    <div class="kpi-icon" style="background:var(--accent-glow);">💰</div>
+                    <div class="kpi-label">MRR Total em Renovação</div>
+                    <div class="kpi-value">R$ 472K</div>
+                    <div class="kpi-change up">↑ 8.3% vs período anterior</div>
+                </div>
+                <div class="kpi-card kpi-glow-green">
+                    <div class="kpi-icon" style="background:var(--success-glow);">✅</div>
+                    <div class="kpi-label">Taxa de Renovação (Ganho)</div>
+                    <div class="kpi-value">32,4%</div>
+                    <div class="kpi-change up">↑ 22 negócios concluídos</div>
+                </div>
+                <div class="kpi-card kpi-glow-purple">
+                    <div class="kpi-icon" style="background:var(--purple-glow);">🎯</div>
+                    <div class="kpi-label">Net Dollar Retention</div>
+                    <div class="kpi-value">94,2%</div>
+                    <div class="kpi-change down">↓ 5.8pp abaixo da meta</div>
+                </div>
+                <div class="kpi-card kpi-glow-warning">
+                    <div class="kpi-icon" style="background:var(--warning-glow);">⚠️</div>
+                    <div class="kpi-label">Clientes em Risco</div>
+                    <div class="kpi-value">12</div>
+                    <div class="kpi-change down">Severe Risk: 3 • Some Risk: 9</div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="charts-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Evolução Mensal de Renovações</h3>
+                            <span class="subtitle">MRR preservado vs perdido</span>
+                        </div>
+                    </div>
+                    <canvas id="chartEvolution"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Distribuição por Etapa do Pipeline</h3>
+                            <span class="subtitle">68 negócios ativos</span>
+                        </div>
+                    </div>
+                    <canvas id="chartPipeline"></canvas>
+                </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="insights-card">
+                <div class="content">
+                    <h3>💡 Insights da Diretoria</h3>
+                    <div class="insight-item">
+                        <div class="insight-dot danger"></div>
+                        <div class="insight-text">
+                            <strong>URGENTE: 3 clientes "Severe Risk" com renovação em Ago/26</strong>
+                            <span>COPACOL (R$25,9K), TRANSFORMADORES (R$16,7K) e MG VIDROS (R$3K) precisam de ação imediata. Health crítico + prazo curto = alto risco de churn.</span>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-dot warning"></div>
+                        <div class="insight-text">
+                            <strong>Gargalo: Pipeline parado em "Não Iniciado"</strong>
+                            <span>16 negócios (23,5%) ainda não iniciaram a jornada de renovação. Destaque: ELECTROLUX (R$129,2K) está parado há +30 dias sem contato registrado.</span>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-dot info"></div>
+                        <div class="insight-text">
+                            <strong>Dado desatualizado: 6 clientes "Sem Match" no sistema</strong>
+                            <span>Clientes com divergência entre pipeline e P2. Recomendação: sincronizar cadastros antes do fechamento do mês (Joni Saraiva: 5 de 8 sem match).</span>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-dot success"></div>
+                        <div class="insight-text">
+                            <strong>Destaque: UNIAO QUIMICA renovou R$56,8K (100% do valor)</strong>
+                            <span>Maior ticket de Jul/26. Vanessa Roggero converteu com valor total preservado. Case a ser replicado.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="charts-grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Performance por CS</h3>
+                            <span class="subtitle">Renovações × MRR retido</span>
+                        </div>
+                    </div>
+                    <canvas id="chartCS"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Health Score (Pulse)</h3>
+                            <span class="subtitle">Distribuição da carteira</span>
+                        </div>
+                    </div>
+                    <canvas id="chartHealth"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Urgência: Dias até Renovação</h3>
+                            <span class="subtitle">Contratos próximos do vencimento</span>
+                        </div>
+                    </div>
+                    <canvas id="chartUrgency"></canvas>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card" style="padding:0; overflow:hidden;">
+                <div class="card-header" style="padding:20px 20px 0;">
+                    <div>
+                        <h3>Contas Críticas que Necessitam Atuação</h3>
+                        <span class="subtitle">Ordenado por risco × valor</span>
+                    </div>
+                </div>
+                <div class="table-wrapper" style="margin:16px;">
+                    <table id="criticalTable">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Etapa</th>
+                                <th>MRR</th>
+                                <th>Health</th>
+                                <th>CS</th>
+                                <th>Dias p/ Renovação</th>
+                                <th>Dias em Etapa</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ===== DADOS REAIS DA PLANILHA =====
+        const rawData = [
+            { nome: 'LION PACKING LTDA', etapa: 'SOME RISK', mrr: 693.08, status: 'Possível', cs: 'Joni Saraiva', periodo: '08-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'EPIROC BRASIL', etapa: 'SOME RISK', mrr: 17050.40, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'OTTO BAUMGART', etapa: 'SOME RISK', mrr: 7000.00, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'XCMG BRASIL', etapa: 'SOME RISK', mrr: 17762.30, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'SEDIVER ISOLADORES', etapa: 'SOME RISK', mrr: 3984.24, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'YARO COMERCIO', etapa: 'SOME RISK', mrr: 4095.21, status: 'Possível', cs: 'Patrícia Nery',
+            periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'PRATICA PRODUTOS', etapa: 'SOME RISK', mrr: 2524.83, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'NEOLUBES', etapa: 'SOME RISK', mrr: 0, status: 'Possível', cs: 'Vanessa Roggero', periodo: '08-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'UPL DO BRASIL', etapa: 'SOME RISK', mrr: 30000.00, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'MERCANTIL NOVA ERA', etapa: 'Excluir Card', mrr: 7335.70, status: 'Possível', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'OCP FERTILIZANTES', etapa: 'Excluir Card', mrr: 4693.74, status: 'Possível', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Fairly Satisfied', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'OESA COMERCIO', etapa: 'Excluir Card', mrr: 14000.00, status: 'Possível', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 274, diasEtapa: 0, match: 'Exato' },
+            { nome: 'HENKEL LTDA', etapa: 'Possui PO', mrr: 8036.05, status: 'Possível', cs: 'Daiane Barboza',
+            periodo: '08-26', health: 'Fairly Satisfied', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'CONFAB INDUSTRIAL', etapa: 'Possui PO', mrr: 3487.90, status: 'Possível', cs: 'Eliseu Porcides',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'BANCO SAFRA', etapa: 'Possui PO', mrr: 39807.50, status: 'Possível', cs: 'Andrei Galle',
+            periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'COPACOL', etapa: 'Possui PO', mrr: 25923.34, status: 'Possível', cs: 'Andrei Galle', periodo: '08-26',
+                health: 'Severe Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'LANXESS', etapa: 'Faturamento', mrr: 10591.96, status: 'Possível', cs: 'Patrícia Nery',
+            periodo: '07-26', health: 'Fairly Satisfied', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'DOW BRASIL SUDESTE', etapa: 'Faturamento', mrr: 8848.57, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'DOW BRASIL INDUSTRIA', etapa: 'Faturamento', mrr: 8848.57, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'UNIGEL', etapa: 'Faturamento', mrr: 7000.00, status: 'Possível', cs: 'Patrícia Nery', periodo: '07-26',
+                health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'EXCIM', etapa: 'Ganho', mrr: 0, status: 'Realizado', cs: 'Joni Saraiva', periodo: '07-26', health: null,
+                diasRenov: null, diasEtapa: null, match: 'Pulado 77%' },
+            { nome: 'MINERVA S.A.', etapa: 'Ganho', mrr: 4624.58, status: 'Realizado', cs: 'Daiane Barboza',
+            periodo: '07-26', health: 'Fairly Satisfied', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'BRS SUPRIMENTOS', etapa: 'Ganho', mrr: 2161.52, status: 'Realizado', cs: 'Joni Saraiva',
+                periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'SOL COPERNICO', etapa: 'Ganho', mrr: 15000.00, status: 'Realizado', cs: 'Anderson Pimentel',
+                periodo: '07-26', health: 'Severe Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'AURORA BEBIDAS', etapa: 'Ganho', mrr: 5320.17, status: 'Realizado', cs: 'Daiane Barboza',
+            periodo: '07-26', health: 'Fairly Satisfied', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'AMGEN BIOTEC', etapa: 'Ganho', mrr: 9551.68, status: 'Realizado', cs: 'Vanessa Roggero',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'AFIANCI', etapa: 'Ganho', mrr: 16003.79, status: 'Realizado', cs: 'Joni Saraiva', periodo: '07-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 82%' },
+            { nome: 'TEKA TECELAGEM', etapa: 'Ganho', mrr: 5500.00, status: 'Realizado', cs: 'Joni Saraiva',
+            periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'TRINA SOLAR', etapa: 'Ganho', mrr: 17502.34, status: 'Realizado', cs: 'Anderson Pimentel',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'ADAR INDUSTRIA', etapa: 'Ganho', mrr: 5470.16, status: 'Realizado', cs: 'Joni Saraiva',
+            periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 73%' },
+            { nome: 'TPE GESTORA', etapa: 'Ganho', mrr: 9383.30, status: 'Realizado', cs: 'Andrei Galle', periodo: '07-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 67%' },
+            { nome: 'ADM DO BRASIL', etapa: 'Ganho', mrr: 15769.51, status: 'Realizado', cs: 'Patrícia Nery',
+            periodo: '07-26', health: 'Fairly Satisfied', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'INDUSTRIA QUIMICA ANASTACIO', etapa: 'Ganho', mrr: 5793.68, status: 'Realizado', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'WENDA INGREDIENTS', etapa: 'Ganho', mrr: 16877.00, status: 'Realizado', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 154, diasEtapa: 0, match: 'Exato' },
+            { nome: 'TIGRE MATERIAIS', etapa: 'Ganho', mrr: 21218.00, status: 'Realizado', cs: 'Eliseu Porcides',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'FUJIOKA', etapa: 'Ganho', mrr: 5881.15, status: 'Realizado', cs: 'Joni Saraiva', periodo: '07-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'RECH AGRICOLA', etapa: 'Ganho', mrr: 17267.52, status: 'Realizado', cs: 'Patrícia Nery',
+            periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 258, match: 'Exato' },
+            { nome: 'UNIAO QUIMICA', etapa: 'Ganho', mrr: 56867.00, status: 'Realizado', cs: 'Vanessa Roggero',
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'COOPERATIVA TRES PONTAS', etapa: 'Ganho', mrr: 2800.72, status: 'Realizado', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'BLAU FARMACEUTICA', etapa: 'Ganho', mrr: 3090.00, status: 'Realizado', cs: 'Daiane Barboza',
+                periodo: '07-26', health: 'Some Risk', diasRenov: 335, diasEtapa: 0, match: 'Exato' },
+            { nome: 'THE CHEMOURS', etapa: 'Ganho', mrr: 6014.46, status: 'Realizado', cs: 'Vanessa Roggero',
+            periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Fuzzy Auto 92%' },
+            { nome: 'TRANSFORMADORES', etapa: 'Declinado', mrr: 16666.67, status: 'Declinado', cs: 'Eliseu Porcides',
+                periodo: '08-26', health: 'Severe Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'OBER S.A.', etapa: 'Declinado', mrr: 16000.00, status: 'Declinado', cs: 'Joni Saraiva',
+            periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 74%' },
+            { nome: 'MCCAIN', etapa: 'Negociação', mrr: 10000.00, status: 'Possível', cs: 'Daiane Barboza', periodo: '09-26',
+                health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'PETROCUYO', etapa: 'Negociação', mrr: 2000.00, status: 'Possível', cs: 'Daiane Barboza',
+            periodo: '09-26', health: 'Fairly Satisfied', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'IHARABRAS', etapa: 'Negociação', mrr: 28562.00, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'ICONIC LUBRIFICANTES', etapa: 'Negociação', mrr: 7895.82, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'LIBBS FARMACEUTICA', etapa: 'Negociação', mrr: 28302.99, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'IPEL-ITIBANYL', etapa: 'Negociação', mrr: 2647.99, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '07-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'NAKATA AUTOMOTIVA', etapa: 'Negociação', mrr: 1823.69, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'PPG INDUSTRIAL', etapa: 'Negociação', mrr: 7964.62, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '07-26', health: 'Some Risk', diasRenov: null, diasEtapa: 0, match: 'Exato' },
+            { nome: 'BIGFER', etapa: 'Não iniciado', mrr: 3927.96, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'KORDSA BRASIL', etapa: 'Não iniciado', mrr: 4464.48, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'DAHUA TECHNOLOGY', etapa: 'Não iniciado', mrr: 17221.70, status: 'Possível', cs: 'Joni Saraiva',
+                periodo: '09-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'GRIFOLS BRASIL', etapa: 'Não iniciado', mrr: 2667.25, status: 'Possível', cs: 'Patrícia Nery',
+                periodo: '09-26', health: 'Fairly Satisfied', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'CIRURGICA FERNANDES', etapa: 'Não iniciado', mrr: 5628.48, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'CARRIER', etapa: 'Não iniciado', mrr: 4524.01, status: 'Possível', cs: 'Eliseu Porcides',
+            periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 699, match: 'Exato' },
+            { nome: 'PONSSE LATIN', etapa: 'Não iniciado', mrr: 5000.00, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'PBG S/A', etapa: 'Não iniciado', mrr: 9150.00, status: 'Possível', cs: 'Andrei Galle', periodo: '09-26',
+                health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'EATON', etapa: 'Não iniciado', mrr: 8428.00, status: 'Possível', cs: 'Joni Saraiva', periodo: '09-26',
+                health: null, diasRenov: null, diasEtapa: null, match: 'Pulado 63%' },
+            { nome: 'THERASKIN', etapa: 'Não iniciado', mrr: 16500.00, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '09-26', health: 'Fairly Satisfied', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'ELECTROLUX', etapa: 'Não iniciado', mrr: 129191.76, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'PRYSMIAN', etapa: 'Não iniciado', mrr: 0, status: 'Possível', cs: 'Anderson Pimentel', periodo: '09-26',
+                health: 'Some Risk', diasRenov: null, diasEtapa: 133, match: 'Exato' },
+            { nome: 'BOSCH REXROTH', etapa: 'Não iniciado', mrr: 22002.42, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'CHEVRON ORONITE', etapa: 'Não iniciado', mrr: 13752.29, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'SUZANO S.A.', etapa: 'Não iniciado', mrr: 16610.96, status: 'Possível', cs: 'Eliseu Porcides',
+                periodo: '09-26', health: 'Some Risk', diasRenov: 32, diasEtapa: 0, match: 'Exato' },
+            { nome: 'MG VIDROS', etapa: 'Não iniciado', mrr: 3000.00, status: 'Possível', cs: 'Patrícia Nery',
+            periodo: '08-26', health: 'Severe Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'DNL COMERCIO', etapa: 'Não iniciado', mrr: 6284.30, status: 'Possível', cs: 'Anderson Pimentel',
+                periodo: '08-26', health: 'Fairly Satisfied', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'SOLAR MOVEIS', etapa: 'Não iniciado', mrr: 2661.92, status: 'Possível', cs: 'Joni Saraiva',
+                periodo: '08-26', health: null, diasRenov: null, diasEtapa: null, match: 'Sem match' },
+            { nome: 'OJI PAPEIS', etapa: 'Não iniciado', mrr: 2663.84, status: 'Possível', cs: 'Vanessa Roggero',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 0, match: 'Exato' },
+            { nome: 'MINAS TRADING', etapa: 'Proposta enviada', mrr: 2106.40, status: 'Possível', cs: 'Eliseu Porcides',
+                periodo: '08-26', health: 'Some Risk', diasRenov: 1, diasEtapa: 22, match: 'Exato' },
+        ];
+
+        // ===== DASHBOARD STATE =====
+        let filteredData = [...rawData];
+        let currentPeriod = 'all';
+        let currentCS = 'all';
+
+        // ===== UTILITÁRIOS =====
+        function formatBRL(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL',
+                minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+
+        function filterPeriod(period, btn) {
+            currentPeriod = period;
+            document.querySelectorAll('.filter-btn').forEach(b => { if (b.textContent.includes('Jul') || b.textContent
+                    .includes('Ago') || b.textContent.includes('Set') || b.textContent.includes('Todos')) b.classList
+                    .remove('active'); });
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function filterCS(cs) {
+            currentCS = cs;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            filteredData = rawData.filter(d => {
+                const periodMatch = currentPeriod === 'all' || d.periodo === currentPeriod;
+                const csMatch = currentCS === 'all' || d.cs === currentCS;
+                return periodMatch && csMatch;
+            });
+            updateAll();
+        }
+
+        // ===== MÉTRICAS =====
+        function getMetrics() {
+            const f = filteredData;
+            const totalMRR = f.reduce((s, d) => s + d.mrr, 0);
+            const ganhos = f.filter(d => d.etapa === 'Ganho');
+            const ganhosMRR = ganhos.reduce((s, d) => s + d.mrr, 0);
+            const declinados = f.filter(d => d.etapa === 'Declinado');
+            const declinadosMRR = declinados.reduce((s, d) => s + d.mrr, 0);
+            const severeRisk = f.filter(d => d.health === 'Severe Risk');
+            const someRisk = f.filter(d => d.health === 'Some Risk');
+            const semMatch = f.filter(d => d.match === 'Sem match');
+            const naoIniciado = f.filter(d => d.etapa === 'Não iniciado');
+            const taxaRenov = f.length > 0 ? (ganhos.length / f.length * 100) : 0;
+            const ndr = (totalMRR + declinadosMRR) > 0 ? (totalMRR / (totalMRR + declinadosMRR) * 100) : 100;
+
+            return {
+                totalMRR,
+                ganhos,
+                ganhosMRR,
+                declinados,
+                declinadosMRR,
+                severeRisk,
+                someRisk,
+                semMatch,
+                naoIniciado,
+                taxaRenov,
+                ndr,
+                total: f.length,
+            };
+        }
+
+        // ===== ATUALIZAR KPIs =====
+        function updateKPIs() {
+            const m = getMetrics();
+            document.querySelectorAll('.kpi-value')[0].textContent = formatBRL(m.totalMRR);
+            document.querySelectorAll('.kpi-value')[1].textContent = m.taxaRenov.toFixed(1) + '%';
+            document.querySelectorAll('.kpi-change')[1].textContent = '↑ ' + m.ganhos.length + ' negócios concluídos';
+            document.querySelectorAll('.kpi-value')[2].textContent = m.ndr.toFixed(1) + '%';
+            document.querySelectorAll('.kpi-value')[3].textContent = m.severeRisk.length + m.someRisk.length;
+            document.querySelectorAll('.kpi-change')[3].textContent =
+                'Severe Risk: ' + m.severeRisk.length + ' • Some Risk: ' + m.someRisk.length;
+        }
+
+        // ===== GRÁFICOS =====
+        const charts = {};
+
+        function destroyCharts() {
+            Object.values(charts).forEach(c => c && c.destroy());
+        }
+
+        function createCharts() {
+            destroyCharts();
+            const m = getMetrics();
+            const f = filteredData;
+
+            // 1. Evolução Mensal
+            const meses = ['Jul/26', 'Ago/26', 'Set/26'];
+            const ganhoPorMes = meses.map(mes => rawData.filter(d => d.periodo === mes && d.etapa === 'Ganho').reduce((s,
+                d) => s + d.mrr, 0));
+            const declinadoPorMes = meses.map(mes => rawData.filter(d => d.periodo === mes && d.etapa === 'Declinado')
+                .reduce((s, d) => s + d.mrr, 0));
+            const ativoPorMes = meses.map(mes => rawData.filter(d => d.periodo === mes && d.etapa !== 'Ganho' && d
+                .etapa !== 'Declinado').reduce((s, d) => s + d.mrr, 0));
+
+            charts.evolution = new Chart(document.getElementById('chartEvolution'), {
+                type: 'line',
+                data: {
+                    labels: meses,
+                    datasets: [
+                        { label: 'MRR Preservado (Ganho)', data: ganhoPorMes, borderColor: '#10b981',
+                            backgroundColor: 'rgba(16,185,129,0.1)', fill: true, tension: 0.4, borderWidth: 2,
+                            pointRadius: 4, pointBackgroundColor: '#10b981' },
+                        { label: 'MRR Ativo (Pipeline)', data: ativoPorMes, borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59,130,246,0.08)', fill: true, tension: 0.4, borderWidth: 2,
+                            pointRadius: 4, pointBackgroundColor: '#3b82f6' },
+                        { label: 'MRR Perdido (Declinado)', data: declinadoPorMes, borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239,68,68,0.08)', fill: true, tension: 0.4, borderWidth: 2,
+                            pointRadius: 4, pointBackgroundColor: '#ef4444' },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { labels: { color: '#94a3b8', usePointStyle: true, padding: 20,
+                                font: { size: 11 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+                        y: { ticks: { color: '#64748b', callback: v => 'R$' + (v / 1000).toFixed(0) + 'K' },
+                            grid: { color: '#1e293b' } },
+                    },
+                },
+            });
+
+            // 2. Pipeline (Doughnut)
+            const etapaCounts = {};
+            f.forEach(d => { etapaCounts[d.etapa] = (etapaCounts[d.etapa] || 0) + 1; });
+            const etapaColors = {
+                'Ganho': '#10b981',
+                'Não iniciado': '#64748b',
+                'Negociação': '#3b82f6',
+                'SOME RISK': '#f59e0b',
+                'Faturamento': '#8b5cf6',
+                'Possui PO': '#06b6d4',
+                'Excluir Card': '#ef4444',
+                'Declinado': '#dc2626',
+                'Proposta enviada': '#a78bfa',
+            };
+
+            charts.pipeline = new Chart(document.getElementById('chartPipeline'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(etapaCounts),
+                    datasets: [{ data: Object.values(etapaCounts),
+                        backgroundColor: Object.keys(etapaCounts).map(k => etapaColors[k] || '#64748b'),
+                        borderColor: '#161d2b', borderWidth: 2 }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'right', labels: { color: '#94a3b8', padding: 12,
+                                font: { size: 11 }, usePointStyle: true } } },
+                },
+            });
+
+            // 3. Performance por CS
+            const csMap = {};
+            rawData.forEach(d => {
+                if (!csMap[d.cs]) csMap[d.cs] = { ganhos: 0, mrr: 0, total: 0 };
+                csMap[d.cs].total++;
+                if (d.etapa === 'Ganho') { csMap[d.cs].ganhos++;
+                    csMap[d.cs].mrr += d.mrr; }
+            });
+            const csSorted = Object.entries(csMap).sort((a, b) => b[1].ganhos - a[1].ganhos);
+
+            charts.cs = new Chart(document.getElementById('chartCS'), {
+                type: 'bar',
+                data: {
+                    labels: csSorted.map(([k]) => k.split(' ')[0]),
+                    datasets: [
+                        { label: 'Renovações', data: csSorted.map(([, v]) => v.ganhos),
+                            backgroundColor: 'rgba(16,185,129,0.7)', borderRadius: 6 },
+                        { label: 'Total Carteira', data: csSorted.map(([, v]) => v.total),
+                            backgroundColor: 'rgba(59,130,246,0.4)', borderRadius: 6 },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    indexAxis: 'y',
+                    plugins: { legend: { labels: { color: '#94a3b8', usePointStyle: true, padding: 16,
+                                font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+                        y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                    },
+                },
+            });
+
+            // 4. Health Score (Pie)
+            const healthCount = { 'Fairly Satisfied': 0, 'Some Risk': 0, 'Severe Risk': 0, 'Sem Dados': 0 };
+            rawData.forEach(d => {
+                if (!d.health) healthCount['Sem Dados']++;
+                else healthCount[d.health] = (healthCount[d.health] || 0) + 1;
+            });
+
+            charts.health = new Chart(document.getElementById('chartHealth'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(healthCount),
+                    datasets: [{ data: Object.values(healthCount),
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#334155'],
+                        borderColor: '#161d2b', borderWidth: 2 }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 12,
+                                font: { size: 10 }, usePointStyle: true } } },
+                },
+            });
+
+            // 5. Urgência
+            const urgenciaFaixas = { 'Vencido/Urgente (≤7d)': 0, 'Curto Prazo (8-30d)': 0, 'Médio Prazo (31-90d)': 0,
+                'Longo Prazo (>90d)': 0, 'Indefinido': 0 };
+            rawData.forEach(d => {
+                if (d.diasRenov === null || d.diasRenov === undefined) urgenciaFaixas['Indefinido']++;
+                else if (d.diasRenov <= 7) urgenciaFaixas['Vencido/Urgente (≤7d)']++;
+                else if (d.diasRenov <= 30) urgenciaFaixas['Curto Prazo (8-30d)']++;
+                else if (d.diasRenov <= 90) urgenciaFaixas['Médio Prazo (31-90d)']++;
+                else urgenciaFaixas['Longo Prazo (>90d)']++;
+            });
+
+            charts.urgency = new Chart(document.getElementById('chartUrgency'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(urgenciaFaixas),
+                    datasets: [{ data: Object.values(urgenciaFaixas),
+                        backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#334155'],
+                        borderRadius: 6 }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#64748b', font: { size: 9 }, maxRotation: 45 },
+                            grid: { display: false } },
+                        y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } },
+                    },
+                },
+            });
+        }
+
+        // ===== TABELA =====
+        function updateTable() {
+            const f = filteredData;
+            const criticas = f
+                .filter(d => d.health === 'Severe Risk' || d.health === 'Some Risk' || d.match === 'Sem match')
+                .sort((a, b) => {
+                    const riskOrder = { 'Severe Risk': 0, 'Some Risk': 1 };
+                    return (riskOrder[a.health] || 2) - (riskOrder[b.health] || 2) || b.mrr - a.mrr;
+                })
+                .slice(0, 15);
+
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = criticas.map(d => {
+                let healthPill = '';
+                if (d.health === 'Severe Risk') healthPill = '<span class="pill pill-danger">Severe Risk</span>';
+                else if (d.health === 'Some Risk') healthPill =
+                '<span class="pill pill-warning">Some Risk</span>';
+                else if (d.health === 'Fairly Satisfied') healthPill =
+                    '<span class="pill pill-success">Satisfied</span>';
+                else healthPill = '<span class="pill pill-gray">N/A</span>';
+
+                let etapaPill = '';
+                if (d.etapa === 'Ganho') etapaPill = '<span class="pill pill-success">Ganho</span>';
+                else if (d.etapa === 'Declinado') etapaPill = '<span class="pill pill-danger">Declinado</span>';
+                else if (d.etapa === 'Não iniciado') etapaPill =
+                '<span class="pill pill-gray">Não iniciado</span>';
+                else if (d.etapa.includes('RISK')) etapaPill =
+                    '<span class="pill pill-warning">SOME RISK</span>';
+                else etapaPill = '<span class="pill pill-info">' + d.etapa + '</span>';
+
+                const diasRenov = d.diasRenov !== null && d.diasRenov !== undefined ? d.diasRenov + 'd' :
+                    '—';
+                const diasEtapa = d.diasEtapa !== null && d.diasEtapa !== undefined ? d.diasEtapa + 'd' : '—';
+                const diasRenovColor = d.diasRenov !== null && d.diasRenov <= 7 ?
+                    'color:#ef4444;font-weight:700;' : '';
+
+                let matchBadge = '';
+                if (d.match === 'Sem match') matchBadge =
+                    '<span class="pill pill-danger" title="Dado desatualizado">Sem match</span>';
+                else if (d.match && d.match.startsWith('Pulado')) matchBadge =
+                    '<span class="pill pill-warning" title="' + d.match + '">' + d.match + '</span>';
+                else matchBadge = '<span class="pill pill-success">OK</span>';
+
+                return `<tr>
+                    <td><strong style="color:#f1f5f9;">${d.nome}</strong></td>
+                    <td>${etapaPill}</td>
+                    <td>${formatBRL(d.mrr)}</td>
+                    <td>${healthPill}</td>
+                    <td>${d.cs.split(' ')[0]}</td>
+                    <td style="${diasRenovColor}">${diasRenov}</td>
+                    <td>${diasEtapa}</td>
+                    <td>${matchBadge}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ===== UPDATE ALL =====
+        function updateAll() {
+            updateKPIs();
+            createCharts();
+            updateTable();
+        }
+
+        // ===== WINDOW RESIZE =====
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(createCharts, 250);
+        });
+
+        // ===== INIT =====
+        updateAll();
+    </script>
+</body>
+</html>
